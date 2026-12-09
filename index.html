@@ -45,6 +45,7 @@
     <h2>Loja pública</h2>
     <p style="font-size:14px;line-height:1.6">A loja que as clientes veem fica em outra página: <a href="loja.html" target="_blank" rel="noopener">loja.html</a>. É o link dela que vai para a bio do Instagram e do TikTok — <b>não</b> é este painel.</p>
     <a href="loja.html" target="_blank" rel="noopener"><button class="btn laranja" type="button">Ver loja pública</button></a>
+    <button class="btn secundario" type="button" onclick="sairDoPainel()">Sair / Bloquear painel</button>
   </div>
 
   <div class="caixa">
@@ -117,6 +118,7 @@
 <div id="bloqueio" class="bloqueado">
   <h2>Área restrita</h2>
   <p>Este é o painel de administração. Clique abaixo e digite a senha.</p>
+  <p style="font-size:14px;margin-top:8px">Você só digita a senha uma vez neste navegador — depois ele lembra. Use “Sair” para bloquear de novo.</p>
   <button class="btn" onclick="pedirSenha()">Entrar no painel</button>
 </div>
 
@@ -155,6 +157,14 @@ const PRODUTOS_INICIAIS = [
 
 const CHAVE_PRODUTOS = 'afp_produtos';
 const CHAVE_CONFIG = 'afp_config';
+// "Lembrar de mim" do painel: depois que a senha é digitada uma vez
+// neste navegador, guardamos a flag abaixo no localStorage e o painel
+// abre direto nas próximas visitas, sem pedir a senha de novo.
+// A flag vale só para ESTE navegador — em outro aparelho, outro
+// navegador, ou depois de limpar os dados do navegador, a senha é
+// pedida de novo. O botão "Sair / Bloquear painel" apaga a flag.
+const CHAVE_AUTH = 'painel_autenticado';
+const CHAVE_AUTH_DATA = 'painel_autenticado_em';
 let produtos = carregarLocal();
 
 function carregarLocal() {
@@ -197,10 +207,9 @@ function renderizarAdmin() {
 }
 
 // ---------- Senha ----------
-function pedirSenha() {
-  const senha = prompt('Senha do painel:');
-  if (senha === null) return;
-  if (senha !== SENHA_PAINEL) { alert('Senha incorreta.'); return; }
+// Abre o painel sem pedir senha (só chamado depois da senha certa,
+// ou quando o navegador já está lembrado — ver o final do script).
+function abrirPainel() {
   document.getElementById('bloqueio').classList.add('escondido');
   document.getElementById('conteudo').classList.remove('escondido');
   const cfg = config();
@@ -209,6 +218,33 @@ function pedirSenha() {
   renderizarAdmin();
   if (cfg.url) carregarDaPlanilha();
 }
+function pedirSenha() {
+  const senha = prompt('Senha do painel:');
+  if (senha === null) return;
+  if (senha !== SENHA_PAINEL) { alert('Senha incorreta.'); return; }
+  // Senha certa: lembra neste navegador, para não pedir de novo.
+  try {
+    localStorage.setItem(CHAVE_AUTH, '1');
+    localStorage.setItem(CHAVE_AUTH_DATA, new Date().toISOString());
+  } catch (e) {}
+  abrirPainel();
+}
+// Bloqueia o painel de novo: apaga o "lembrar" e volta para a tela
+// de senha. Use quando outra pessoa for usar este navegador.
+function sairDoPainel() {
+  try {
+    localStorage.removeItem(CHAVE_AUTH);
+    localStorage.removeItem(CHAVE_AUTH_DATA);
+  } catch (e) {}
+  document.getElementById('conteudo').classList.add('escondido');
+  document.getElementById('bloqueio').classList.remove('escondido');
+}
+
+// Se este navegador já foi lembrado (senha digitada uma vez antes),
+// abre o painel direto, sem pedir a senha de novo.
+try {
+  if (localStorage.getItem(CHAVE_AUTH) === '1') abrirPainel();
+} catch (e) {}
 
 function salvarConfig() {
   const url = document.getElementById('cfg-url').value.trim();
