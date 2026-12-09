@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achadinhos Femininos Promo — Loja</title>
+<style>
+  :root { --rosa:#be185d; --rosa-claro:#fce7f3; --laranja:#ee4d2d; --texto:#1f2937; --cinza:#6b7280; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff1f2; color:var(--texto); }
+  header { background:linear-gradient(135deg,#be185d,#ec4899); color:#fff; text-align:center; padding:28px 16px 20px; }
+  header h1 { font-size:26px; }
+  header p { opacity:.95; margin-top:6px; font-size:15px; }
+  header .redes { margin-top:10px; font-size:14px; opacity:.9; }
+  .topo { max-width:960px; margin:0 auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .topo span { font-size:13px; color:var(--cinza); }
+  .btn-painel { background:#fff; color:var(--rosa); border:1px solid var(--rosa); border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer; }
+  main { max-width:960px; margin:0 auto; padding:8px 16px 40px; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; flex-direction:column; }
+  .card img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
+  .card .sem-foto { height:300px; background:var(--rosa-claro); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-weight:700; color:var(--rosa); font-size:18px; }
+  .card .corpo { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .card .loja { font-size:12px; color:var(--cinza); text-transform:uppercase; letter-spacing:.5px; }
+  .card h2 { font-size:18px; }
+  .precos { display:flex; align-items:baseline; gap:8px; }
+  .preco { font-size:22px; font-weight:800; color:var(--rosa); }
+  .preco-antigo { font-size:14px; color:var(--cinza); text-decoration:line-through; }
+  .desconto { background:#dcfce7; color:#166534; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; }
+  .btn-comprar { margin-top:auto; display:block; text-align:center; background:var(--laranja); color:#fff; font-weight:800; font-size:16px; text-decoration:none; border-radius:12px; padding:12px; }
+  .btn-comprar:hover { filter:brightness(1.05); }
+  .vazio { text-align:center; color:var(--cinza); padding:40px 10px; }
+  footer { text-align:center; color:var(--cinza); font-size:13px; padding:20px; }
+  /* Painel */
+  .painel { display:none; max-width:960px; margin:0 auto; padding:16px; }
+  .painel.aberto { display:block; }
+  .painel h2 { margin:12px 0; }
+  .caixa { background:#fff; border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; }
+  input, select { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; }
+  .linha { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn { background:var(--rosa); color:#fff; border:none; border-radius:10px; padding:11px 16px; font-weight:700; font-size:15px; cursor:pointer; margin-top:12px; }
+  .btn.secundario { background:#fff; color:var(--rosa); border:1px solid var(--rosa); }
+  .btn.pequeno { padding:6px 10px; font-size:13px; margin:4px 4px 0 0; }
+  .aviso { background:#fef3c7; border:1px solid #f59e0b; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
+  .ok { background:#dcfce7; border:1px solid #22c55e; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
+  .erro { background:#fee2e2; border:1px solid #ef4444; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { border-bottom:1px solid #e5e7eb; padding:8px 4px; text-align:left; vertical-align:top; }
+  .rascunho { color:#b45309; font-weight:700; }
+  .escondido { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Achadinhos Femininos Promo</h1>
+  <p>Achadinhos de moda feminina em promo — clica no produto e compra direto na loja parceira.</p>
+  <div class="redes">Instagram @looksdamirela &nbsp;·&nbsp; TikTok @achadinhosfemininospromo</div>
+</header>
+<div class="topo">
+  <span id="status">Carregando produtos…</span>
+  <button class="btn-painel" onclick="abrirPainel()">Painel</button>
+</div>
+<main id="vitrine"><div class="grade" id="grade"></div></main>
+
+<section class="painel" id="painel">
+  <h2>Painel da loja <span style="font-size:14px;color:#6b7280">(só você vê isso)</span></h2>
+
+  <div class="caixa">
+    <h3>1. Conexão com a planilha (Apps Script)</h3>
+    <p style="font-size:14px;color:#6b7280">Cole aqui a URL do Aplicativo da Web (termina em /exec) e o token que você colocou no Code.gs. Sem isso, a loja usa só os produtos salvos neste navegador.</p>
+    <label>URL do Apps Script</label>
+    <input id="cfg-url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <label>Token (a frase secreta do Code.gs)</label>
+    <input id="cfg-token" type="password" placeholder="Sua frase secreta">
+    <button class="btn" onclick="salvarConfig()">Salvar conexão</button>
+    <button class="btn secundario" onclick="carregarDaPlanilha()">Carregar da planilha</button>
+    <button class="btn secundario" onclick="salvarNaPlanilha()">Salvar na planilha</button>
+    <div id="msg-conexao"></div>
+  </div>
+
+  <div class="caixa">
+    <h3>2. Cadastrar / editar produto</h3>
+    <input type="hidden" id="f-id">
+    <label>Nome do produto</label>
+    <input id="f-nome" placeholder="Ex.: Pantalona marrom">
+    <label>Loja / vendedor</label>
+    <input id="f-loja" placeholder="Ex.: Shopee · jhuliana fashion oficial">
+    <div class="linha">
+      <div><label>Preço (só número, ex.: 68 ou 11.36)</label><input id="f-preco" type="number" step="0.01" placeholder="68"></div>
+      <div><label>Preço antigo (só número)</label><input id="f-preco-antigo" type="number" step="0.01" placeholder="100"></div>
+    </div>
+    <label>Foto do produto — enviar do celular/computador</label>
+    <input id="f-arquivo" type="file" accept="image/*">
+    <p style="font-size:13px;color:#6b7280;margin-top:4px">Ao salvar, a foto é enviada para a sua pasta no Google Drive e o link dela fica guardado na planilha (coluna Foto). Prefira fotos com até 5 MB. Se a planilha ainda não estiver conectada, conecte primeiro no passo 1 acima.</p>
+    <div id="prev-foto"></div>
+    <label>Ou cole o endereço da foto (se ela já estiver na internet)</label>
+    <input id="f-foto" placeholder="https://... ou pantalona.jpg">
+    <label>Link de afiliado (para onde o botão "Quero esse" leva)</label>
+    <input id="f-link" type="url" placeholder="https://s.shopee.com.br/...">
+    <label><input type="checkbox" id="f-apartir" style="width:auto"> Preço é "a partir de" (ex.: a partir de R$ 11,36)</label><br>
+    <label><input type="checkbox" id="f-ativo" checked style="width:auto"> Mostrar na loja (desmarque para deixar como rascunho)</label>
+    <br><button class="btn" onclick="salvarProduto()">Salvar produto</button>
+    <button class="btn secundario" onclick="limparForm()">Limpar</button>
+    <div id="msg-produto"></div>
+  </div>
+
+  <div class="caixa">
+    <h3>3. Produtos cadastrados</h3>
+    <div id="lista-admin"></div>
+    <button class="btn secundario" onclick="exportarCSV()">Baixar backup em CSV (abre no Google Planilhas)</button>
+    <button class="btn secundario" onclick="voltarLoja()">Voltar para a loja</button>
+  </div>
+
+  <div class="caixa">
+    <h3>Como usar</h3>
+    <p style="font-size:14px;line-height:1.6">
+      1) Cadastre o produto com nome, preço e link de afiliado.<br>
+      2) Escolha a foto no campo “Enviar foto”: ela vai para a pasta “Achadinhos Femininos - Fotos” no seu Google Drive, e o link dela fica salvo na coluna Foto da planilha — igual ao catálogo do seu amigo. A vitrine mostra a foto por esse link.<br>
+      3) Se a planilha estiver conectada, toque em “Salvar na planilha” — aí o produto fica guardado na planilha e aparece para todo mundo.<br>
+      4) O link desta loja é o link único da bio do Instagram e do TikTok — ele não precisa mudar nunca.<br>
+      5) Produto sem link de afiliado fica como rascunho e NÃO aparece na loja pública.<br>
+      6) Não apague as fotos da pasta do Drive: se apagar, a foto some da vitrine (a planilha guarda só o link, não o arquivo).
+    </p>
+  </div>
+</section>
+
+<footer>Achadinhos Femininos Promo · Os botões levam para as lojas parceiras (Shopee / TikTok Shop). Preços podem mudar na loja de origem.</footer>
+
+<script>
+// ---------- Senha do painel (troque aqui por uma senha só sua) ----------
+// Atenção: isto é só para esconder o painel de visitantes curiosos.
+// Não é segurança de verdade — a senha fica visível no código da página.
+// A proteção de verdade é o token do Apps Script, que só você sabe.
+const SENHA_PAINEL = 'achadinhos123';
+
+// ---------- Produtos iniciais (os 3 já verificados do projeto) ----------
+const PRODUTOS_INICIAIS = [
+  { id:'pantalona', nome:'Pantalona marrom', loja:'Shopee · jhuliana fashion oficial',
+    preco:68, precoAntigo:100, foto:'pantalona.jpg',
+    link:'https://s.shopee.com.br/LpMq0gDP2', ativo:true, aPartir:false },
+  { id:'halter', nome:'Top Halter', loja:'TikTok Shop',
+    preco:11.36, precoAntigo:69, foto:'halter.webp',
+    link:'https://vt.tiktok.com/ZS95QAL31s52g-ng6fc/', ativo:true, aPartir:true },
+  { id:'shorts', nome:'Kit 3 Shorts', loja:'Shopee · Encanto de Vênus',
+    preco:29.89, precoAntigo:37.84, foto:'shorts.webp',
+    link:'', ativo:false, aPartir:false },
+];
+
+const CHAVE_PRODUTOS = 'afp_produtos';
+const CHAVE_CONFIG = 'afp_config';
+let produtos = carregarLocal();
+
+function carregarLocal() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_PRODUTOS) || 'null');
+    if (Array.isArray(salvo) && salvo.length) return salvo;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(PRODUTOS_INICIAIS));
+}
+function guardarLocal() { localStorage.setItem(CHAVE_PRODUTOS, JSON.stringify(produtos)); }
+function config() { try { return JSON.parse(localStorage.getItem(CHAVE_CONFIG) || '{}'); } catch (e) { return {}; } }
+
+function brl(v) {
+  const n = Number(v);
+  if (isNaN(n)) return 'R$ ' + v;
+  return n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+}
+function desconto(p) {
+  if (!p.precoAntigo || !p.preco) return '';
+  const d = Math.round((1 - p.preco / p.precoAntigo) * 100);
+  return d > 0 ? '-' + d + '%' : '';
+}
+
+function renderizar() {
+  const grade = document.getElementById('grade');
+  const ativos = produtos.filter(p => p.ativo && p.link);
+  if (!ativos.length) {
+    grade.innerHTML = '<p class="vazio">Nenhum produto ativo no momento. Volte em breve!</p>';
+  } else {
+    grade.innerHTML = ativos.map(p => `
+      <article class="card">
+        ${p.foto ? `<img src="${p.foto}" alt="${p.nome}" onerror="this.outerHTML='<div class=sem-foto>${p.nome}</div>'">` : `<div class="sem-foto">${p.nome}</div>`}
+        <div class="corpo">
+          <span class="loja">${p.loja || ''}</span>
+          <h2>${p.nome}</h2>
+          <div class="precos">
+            <span class="preco">${p.aPartir ? 'a partir de ' : ''}${brl(p.preco)}</span>
+            ${p.precoAntigo ? `<span class="preco-antigo">${brl(p.precoAntigo)}</span>` : ''}
+            ${desconto(p) ? `<span class="desconto">${desconto(p)}</span>` : ''}
+          </div>
+          <a class="btn-comprar" href="${p.link}" target="_blank" rel="noopener">Quero esse</a>
+        </div>
+      </article>`).join('');
+  }
+  const cfg = config();
+  document.getElementById('status').textContent =
+    cfg.url ? 'Conectada à planilha · ' + ativos.length + ' produto(s) na loja'
+            : 'Modo local (sem planilha) · ' + ativos.length + ' produto(s) na loja';
+  renderizarAdmin();
+}
+
+function renderizarAdmin() {
+  const el = document.getElementById('lista-admin');
+  el.innerHTML = '<table><tr><th>Produto</th><th>Preço</th><th>Status</th><th></th></tr>' +
+    produtos.map(p => `<tr>
+      <td><b>${p.nome}</b><br><span style="color:#6b7280">${p.loja || ''}</span>
+        ${!p.link ? '<br><span class="rascunho">Falta o link de afiliado</span>' : ''}</td>
+      <td>${p.aPartir ? 'a partir de ' : ''}${brl(p.preco)}</td>
+      <td>${p.ativo && p.link ? 'Na loja' : 'Rascunho'}</td>
+      <td>
+        <button class="btn pequeno" onclick="editarProduto('${p.id}')">Editar</button>
+        <button class="btn pequeno" onclick="alternarAtivo('${p.id}')">${p.ativo ? 'Tirar da loja' : 'Colocar na loja'}</button>
+        <button class="btn pequeno" onclick="excluirProduto('${p.id}')">Excluir</button>
+      </td></tr>`).join('') + '</table>';
+}
+
+// ---------- Painel ----------
+function abrirPainel() {
+  const senha = prompt('Senha do painel:');
+  if (senha === null) return;
+  if (senha !== SENHA_PAINEL) { alert('Senha incorreta.'); return; }
+  document.getElementById('painel').classList.add('aberto');
+  document.getElementById('painel').scrollIntoView();
+  const cfg = config();
+  document.getElementById('cfg-url').value = cfg.url || '';
+  document.getElementById('cfg-token').value = cfg.token || '';
+}
+function voltarLoja() {
+  document.getElementById('painel').classList.remove('aberto');
+  window.scrollTo(0, 0);
+}
+function salvarConfig() {
+  const url = document.getElementById('cfg-url').value.trim();
+  const token = document.getElementById('cfg-token').value.trim();
+  localStorage.setItem(CHAVE_CONFIG, JSON.stringify({ url, token }));
+  msg('msg-conexao', 'Conexão salva. Agora toque em “Carregar da planilha” para testar.', 'ok');
+  renderizar();
+}
+function msg(id, texto, tipo) {
+  document.getElementById(id).innerHTML = `<div class="${tipo}">${texto}</div>`;
+}
+
+async function salvarProduto() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const preco = parseFloat(document.getElementById('f-preco').value);
+  const link = document.getElementById('f-link').value.trim();
+  if (!nome) { msg('msg-produto', 'Falta o nome do produto.', 'erro'); return; }
+  if (isNaN(preco)) { msg('msg-produto', 'Falta o preço (só o número, ex.: 68).', 'erro'); return; }
+  // Foto: se escolheu um arquivo, envia primeiro para o Drive e usa a
+  // URL devolvida. Se não escolheu, usa o endereço colado no campo.
+  let foto = document.getElementById('f-foto').value.trim();
+  const arquivo = document.getElementById('f-arquivo').files[0];
+  if (arquivo) {
+    msg('msg-produto', 'Enviando a foto para o Google Drive…', 'ok');
+    try {
+      foto = await enviarFoto_(arquivo);
+      document.getElementById('f-foto').value = foto;
+      mostrarPrevia_(foto);
+    } catch (e) {
+      msg('msg-produto', 'A foto não foi enviada: ' + e.message + ' — confira a conexão com a planilha (passo 1) e tente de novo. O produto NÃO foi salvo.', 'erro');
+      return;
+    }
+  }
+  const id = document.getElementById('f-id').value || ('p' + Date.now());
+  const dados = {
+    id, nome,
+    loja: document.getElementById('f-loja').value.trim(),
+    preco,
+    precoAntigo: parseFloat(document.getElementById('f-preco-antigo').value) || '',
+    foto,
+    link,
+    aPartir: document.getElementById('f-apartir').checked,
+    ativo: document.getElementById('f-ativo').checked && !!link,
+  };
+  const i = produtos.findIndex(p => p.id === id);
+  if (i >= 0) produtos[i] = dados; else produtos.push(dados);
+  guardarLocal(); renderizar(); limparForm();
+  msg('msg-produto', 'Produto salvo!' + (foto && foto.indexOf('drive.google.com') === 0 ? ' Foto guardada no Drive e o link salvo na planilha (coluna Foto).' : '') + (link ? ' Já está na loja.' : ' Como está sem link, ficou como rascunho — cole o link de afiliado depois.'), 'ok');
+}
+
+// Envia a foto para o Apps Script, que guarda o arquivo na pasta do Drive
+// e devolve a URL. A URL é o que fica salvo na coluna Foto da planilha.
+function enviarFoto_(arquivo) {
+  const cfg = config();
+  if (!cfg.url || !cfg.token) {
+    return Promise.reject(new Error('a planilha não está conectada — cole a URL do Apps Script e o token no passo 1.'));
+  }
+  return new Promise((resolver, rejeitar) => {
+    const leitor = new FileReader();
+    leitor.onerror = () => rejeitar(new Error('não consegui ler o arquivo da foto.'));
+    leitor.onload = async () => {
+      try {
+        const base64 = String(leitor.result).split(',')[1];
+        const r = await fetch(cfg.url, {
+          method: 'POST', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ token: cfg.token, action: 'upload', nome: arquivo.name, tipo: arquivo.type || 'image/jpeg', dados: base64 }),
+        });
+        const dados = await r.json();
+        if (!dados.ok || !dados.url) throw new Error(dados.erro || 'o Apps Script não devolveu o link da foto.');
+        resolver(dados.url);
+      } catch (e) { rejeitar(e); }
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
+// Mostra a miniatura da foto que vai ficar no produto.
+function mostrarPrevia_(url) {
+  document.getElementById('prev-foto').innerHTML = url
+    ? `<img src="${url}" alt="Prévia da foto" style="max-width:160px;max-height:160px;object-fit:cover;border-radius:12px;margin-top:8px" onerror="this.remove()">`
+    : '';
+}
+document.getElementById('f-arquivo').addEventListener('change', function () {
+  const arquivo = this.files[0];
+  if (arquivo) mostrarPrevia_(URL.createObjectURL(arquivo));
+});
+function limparForm() {
+  ['f-id','f-nome','f-loja','f-preco','f-preco-antigo','f-foto','f-link'].forEach(i => document.getElementById(i).value = '');
+  document.getElementById('f-arquivo').value = '';
+  document.getElementById('prev-foto').innerHTML = '';
+  document.getElementById('f-apartir').checked = false;
+  document.getElementById('f-ativo').checked = true;
+}
+function editarProduto(id) {
+  const p = produtos.find(x => x.id === id); if (!p) return;
+  document.getElementById('f-id').value = p.id;
+  document.getElementById('f-nome').value = p.nome;
+  document.getElementById('f-loja').value = p.loja || '';
+  document.getElementById('f-preco').value = p.preco;
+  document.getElementById('f-preco-antigo').value = p.precoAntigo || '';
+  document.getElementById('f-foto').value = p.foto || '';
+  mostrarPrevia_(p.foto || '');
+  document.getElementById('f-link').value = p.link || '';
+  document.getElementById('f-apartir').checked = !!p.aPartir;
+  document.getElementById('f-ativo').checked = !!p.ativo;
+  window.scrollTo(0, document.getElementById('f-nome').offsetTop - 80);
+}
+function alternarAtivo(id) {
+  const p = produtos.find(x => x.id === id); if (!p) return;
+  if (!p.ativo && !p.link) { alert('Esse produto ainda não tem link de afiliado. Edite e cole o link primeiro.'); return; }
+  p.ativo = !p.ativo; guardarLocal(); renderizar();
+}
+function excluirProduto(id) {
+  if (!confirm('Excluir este produto da loja?')) return;
+  produtos = produtos.filter(p => p.id !== id);
+  guardarLocal(); renderizar();
+}
+
+// ---------- Planilha (Apps Script) ----------
+// Aviso: o Apps Script não aceita o tipo de pedido comum (JSON), então
+// enviamos como texto simples — é o truque que faz o navegador deixar passar.
+async function carregarDaPlanilha() {
+  const cfg = config();
+  if (!cfg.url) { msg('msg-conexao', 'Cole primeiro a URL do Apps Script acima.', 'erro'); return; }
+  try {
+    const r = await fetch(cfg.url + '?token=' + encodeURIComponent(cfg.token || '') + '&view=admin');
+    const dados = await r.json();
+    if (!dados.ok) throw new Error(dados.erro || 'A planilha respondeu com erro.');
+    produtos = (dados.produtos || []).map((p, i) => ({
+      id: 's' + i, nome: p.Nome, loja: p.Loja,
+      preco: parseFloat(String(p.Preco).replace(',', '.')) || 0,
+      precoAntigo: parseFloat(String(p.PrecoAntigo || '').replace(',', '.')) || '',
+      foto: p.Foto || '', link: p.LinkAfiliado || '',
+      ativo: String(p.Ativo).toUpperCase() === 'SIM', aPartir: String(p.APartir).toUpperCase() === 'SIM',
+    }));
+    guardarLocal(); renderizar();
+    msg('msg-conexao', 'Produtos carregados da planilha: ' + produtos.length + '.', 'ok');
+  } catch (e) {
+    msg('msg-conexao', 'Não consegui ler a planilha: ' + e.message + ' — confira a URL e o token.', 'erro');
+  }
+}
+async function salvarNaPlanilha() {
+  const cfg = config();
+  if (!cfg.url) { msg('msg-conexao', 'Cole primeiro a URL do Apps Script acima.', 'erro'); return; }
+  const lista = produtos.map(p => ({
+    Nome: p.nome, Preco: p.preco, PrecoAntigo: p.precoAntigo, Foto: p.foto,
+    LinkAfiliado: p.link, Ativo: p.ativo ? 'SIM' : 'NÃO', APartir: p.aPartir ? 'SIM' : 'NÃO', Loja: p.loja,
+  }));
+  try {
+    const r = await fetch(cfg.url, {
+      method: 'POST', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: cfg.token, produtos: lista }),
+    });
+    const dados = await r.json();
+    if (!dados.ok) throw new Error(dados.erro || 'A planilha respondeu com erro.');
+    msg('msg-conexao', 'Salvo na planilha! ' + (dados.salvos || lista.length) + ' produto(s) guardados como backup.', 'ok');
+  } catch (e) {
+    msg('msg-conexao', 'Não consegui salvar na planilha: ' + e.message, 'erro');
+  }
+}
+
+// ---------- Backup em CSV ----------
+function exportarCSV() {
+  const cab = ['Nome','Preco','PrecoAntigo','Foto','LinkAfiliado','Ativo','APartir','Loja'];
+  const linhas = produtos.map(p => [p.nome, p.preco, p.precoAntigo || '', p.foto || '', p.link || '', p.ativo ? 'SIM' : 'NÃO', p.aPartir ? 'SIM' : 'NÃO', p.loja || '']);
+  const csv = [cab].concat(linhas).map(l => l.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'produtos-achadinhos.csv'; a.click();
+}
+
+// ---------- Início ----------
+renderizar();
+// Se a planilha já estiver configurada, tenta carregar dela em silêncio.
+if (config().url) carregarDaPlanilha();
+</script>
+</body>
+</html>
