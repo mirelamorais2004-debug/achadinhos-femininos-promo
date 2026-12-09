@@ -16,6 +16,15 @@
   .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
   .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; flex-direction:column; }
   .card img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
+  .carrossel { position:relative; }
+  .carrossel img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
+  .seta { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.92); border:none; width:34px; height:34px; border-radius:50%; font-size:20px; line-height:1; cursor:pointer; color:var(--rosa); box-shadow:0 1px 6px rgba(0,0,0,.25); }
+  .seta.esq { left:8px; }
+  .seta.dir { right:8px; }
+  .pontos { position:absolute; bottom:10px; left:0; right:0; display:flex; justify-content:center; gap:6px; }
+  .ponto { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.75); border:none; padding:0; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .ponto.ativo { background:var(--rosa); }
+  .contador { position:absolute; top:10px; right:10px; background:rgba(0,0,0,.55); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; }
   .card .sem-foto { height:300px; background:var(--rosa-claro); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-weight:700; color:var(--rosa); font-size:18px; }
   .card .corpo { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
   .card .loja { font-size:12px; color:var(--cinza); text-transform:uppercase; letter-spacing:.5px; }
@@ -47,14 +56,14 @@
 // CONFIGURAÇÃO DA LOJA PÚBLICA — LEIA ISTO UMA VEZ
 // --------------------------------------------------------------------------
 // Cole aqui a URL do Aplicativo da Web do Apps Script (a que termina em
-// /exec). Ela está no painel: abra o painel (index.html), seção 4,
+// /exec). Ela está na página principal (index.html), seção 4,
 // "Copiar configuração da loja pública" — o botão mostra a linha pronta.
 // Exemplo:
 //   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfy.../exec';
 // Sem a URL, a loja mostra os produtos do arquivo products.json (se ele
 // existir no GitHub) e, se nem ele existir, os 3 produtos iniciais abaixo.
 // O TOKEN NÃO VAI AQUI: a leitura pública da planilha (view=public) não
-// exige token — o token fica só no painel e no Code.gs, onde ele protege
+// exige token — o token fica só na página principal e no Code.gs, onde ele protege
 // tudo que escreve na planilha.
 // ==========================================================================
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIC2TGxchSL7Szlf7T2P7f4JVqv4n32ydZjG-BDcWwk62gv_t3D6E2KD0lfTflVisS8w/exec';
@@ -98,13 +107,65 @@ function normalizar(lista) {
   }));
 }
 
+// Separa as fotos de um produto. A coluna Foto da planilha guarda até 3
+// links, juntos numa só célula, separados por " ; " (ponto e vírgula).
+// Um produto com 1 foto só continua igual a antes — sem setas nem pontos.
+function fotosDe(p) {
+  return String(p.foto || '').split(';').map(s => s.trim()).filter(Boolean).slice(0, 3);
+}
+window.__carrosseis = {};
+
+function htmlFoto(p) {
+  const fotos = fotosDe(p);
+  if (!fotos.length) return `<div class="sem-foto">${p.nome}</div>`;
+  if (fotos.length === 1) return `<img src="${fotos[0]}" alt="${p.nome}" loading="lazy" onerror="this.outerHTML='<div class=sem-foto>${p.nome}</div>'">`;
+  const id = 'c' + Math.random().toString(36).slice(2, 8);
+  window.__carrosseis[id] = fotos;
+  return `<div class="carrossel" data-carrossel="${id}">
+    <img src="${fotos[0]}" alt="${p.nome}" loading="lazy" onerror="this.closest('.carrossel').outerHTML='<div class=sem-foto>${p.nome}</div>'">
+    <span class="contador">1/${fotos.length}</span>
+    <button class="seta esq" type="button" aria-label="Foto anterior">‹</button>
+    <button class="seta dir" type="button" aria-label="Próxima foto">›</button>
+    <div class="pontos">${fotos.map((_, i) => `<button class="ponto${i === 0 ? ' ativo' : ''}" type="button" aria-label="Foto ${i + 1}"></button>`).join('')}</div>
+  </div>`;
+}
+
+// Liga as setas, os pontos e o arrastar (swipe) de cada carrossel.
+function ligarCarrosseis() {
+  document.querySelectorAll('[data-carrossel]').forEach(el => {
+    const fotos = window.__carrosseis[el.dataset.carrossel] || [];
+    if (fotos.length < 2) return;
+    let i = 0;
+    const img = el.querySelector('img');
+    const contador = el.querySelector('.contador');
+    const pontos = Array.from(el.querySelectorAll('.ponto'));
+    function mostrar(n) {
+      i = (n + fotos.length) % fotos.length;
+      img.src = fotos[i];
+      if (contador) contador.textContent = (i + 1) + '/' + fotos.length;
+      pontos.forEach((pt, k) => pt.classList.toggle('ativo', k === i));
+    }
+    el.querySelector('.seta.esq').addEventListener('click', () => mostrar(i - 1));
+    el.querySelector('.seta.dir').addEventListener('click', () => mostrar(i + 1));
+    pontos.forEach((pt, k) => pt.addEventListener('click', () => mostrar(k)));
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = e.changedTouches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) mostrar(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+  });
+}
+
 function renderizar(produtos) {
   const grade = document.getElementById('grade');
   const ativos = produtos.filter(p => p.ativo && p.link);
   document.getElementById('aviso').style.display = ativos.length ? 'none' : 'block';
   grade.innerHTML = ativos.map(p => `
     <article class="card">
-      ${p.foto ? `<img src="${p.foto}" alt="${p.nome}" loading="lazy" onerror="this.outerHTML='<div class=sem-foto>${p.nome}</div>'">` : `<div class="sem-foto">${p.nome}</div>`}
+      ${htmlFoto(p)}
       <div class="corpo">
         <span class="loja">${p.loja || ''}</span>
         <h2>${p.nome}</h2>
@@ -116,6 +177,7 @@ function renderizar(produtos) {
         <a class="btn-comprar" href="${p.link}" target="_blank" rel="noopener">Quero esse</a>
       </div>
     </article>`).join('');
+  ligarCarrosseis();
 }
 
 // Ordem de leitura: 1) planilha (ao vivo), 2) products.json (plano B),
