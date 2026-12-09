@@ -4,40 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel — Achadinhos Femininos Promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --rosa:#be185d; --rosa-claro:#fce7f3; --laranja:#ee4d2d; --texto:#1f2937; --cinza:#6b7280; }
+  :root { --rosa:#e91e63; --rosa-escuro:#be185d; --rosa-choque:#ff2e88; --fuchsia:#d946ef; --rosa-claro:#fce7f3; --laranja:#ee4d2d; --texto:#3b1f2b; --cinza:#9d7a88; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff1f2; color:var(--texto); }
-  header { background:linear-gradient(135deg,#be185d,#ec4899); color:#fff; text-align:center; padding:28px 16px 20px; }
-  header h1 { font-size:26px; }
-  header p { opacity:.95; margin-top:6px; font-size:15px; }
+  html, body { overflow-x:hidden; }
+  body { font-family:'Quicksand',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff5f8; color:var(--texto); }
+  header { background:linear-gradient(135deg,#ff2e88 0%,#ec4899 45%,#d946ef 100%); color:#fff; text-align:center; padding:30px 16px 22px; position:relative; overflow:hidden; }
+  header::before, header::after { content:'💗'; position:absolute; font-size:56px; opacity:.18; }
+  header::before { top:6px; left:12px; transform:rotate(-18deg); }
+  header::after { bottom:4px; right:14px; transform:rotate(14deg); font-size:46px; }
+  header h1 { font-family:'Pacifico',cursive; font-size:32px; font-weight:400; text-shadow:0 2px 12px rgba(0,0,0,.18); }
+  header p { opacity:.97; margin-top:6px; font-size:15px; font-weight:600; }
   main { max-width:960px; margin:0 auto; padding:16px 16px 40px; }
-  .caixa { background:#fff; border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  .caixa h2, .caixa h3 { margin-bottom:8px; }
+  .caixa { background:#fff; border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 4px 18px rgba(233,30,99,.10); border:1px solid #fce7f3; }
+  .caixa h2, .caixa h3 { margin-bottom:8px; color:var(--rosa-escuro); }
   label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; }
-  input, select { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; }
+  input, select { width:100%; padding:10px; border:1px solid #f9a8d4; border-radius:12px; font-size:15px; font-family:inherit; }
+  input:focus, select:focus { outline:2px solid var(--rosa-choque); border-color:var(--rosa-choque); }
   .linha { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .btn { background:var(--rosa); color:#fff; border:none; border-radius:10px; padding:11px 16px; font-weight:700; font-size:15px; cursor:pointer; margin-top:12px; }
-  .btn.secundario { background:#fff; color:var(--rosa); border:1px solid var(--rosa); }
+  .btn { background:linear-gradient(135deg,#ff2e88,#ec4899); color:#fff; border:none; border-radius:12px; padding:11px 16px; font-weight:700; font-size:15px; cursor:pointer; margin-top:12px; box-shadow:0 3px 10px rgba(233,30,99,.25); }
+  .btn.secundario { background:#fff; color:var(--rosa); border:1px solid var(--rosa); box-shadow:none; }
   .btn.pequeno { padding:6px 10px; font-size:13px; margin:4px 4px 0 0; }
-  .btn.laranja { background:var(--laranja); }
+  .btn.laranja { background:linear-gradient(135deg,#ff2e88,#ee4d2d); }
   .aviso { background:#fef3c7; border:1px solid #f59e0b; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
   .ok { background:#dcfce7; border:1px solid #22c55e; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
   .erro { background:#fee2e2; border:1px solid #ef4444; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  td, th { border-bottom:1px solid #e5e7eb; padding:8px 4px; text-align:left; vertical-align:top; }
+  td, th { border-bottom:1px solid #fce7f3; padding:8px 4px; text-align:left; vertical-align:top; }
   .rascunho { color:#b45309; font-weight:700; }
   .escondido { display:none; }
   .bloqueado { text-align:center; padding:60px 20px; color:var(--cinza); }
-  code { background:#f3f4f6; padding:2px 6px; border-radius:6px; font-size:13px; }
+  .bloqueado h2 { font-family:'Pacifico',cursive; color:var(--rosa); font-size:28px; font-weight:400; }
+  code { background:#fce7f3; padding:2px 6px; border-radius:6px; font-size:13px; }
   pre { background:#1f2937; color:#f9fafb; padding:12px; border-radius:10px; font-size:13px; overflow-x:auto; margin-top:10px; white-space:pre-wrap; word-break:break-all; }
   footer { text-align:center; color:var(--cinza); font-size:13px; padding:20px; }
+  footer .marca-rodape { font-family:'Pacifico',cursive; font-size:17px; color:var(--rosa); }
 </style>
 </head>
 <body>
 <header>
-  <h1>Painel — Achadinhos Femininos Promo</h1>
-  <p>É aqui que você cadastra os produtos. Só você entra aqui, com senha.</p>
+  <h1>Achadinhos Femininos 😍</h1>
+  <p>Painel — é aqui que você cadastra os produtos. Só você entra aqui, com senha. 💸</p>
 </header>
 
 <main id="conteudo" class="escondido">
@@ -122,7 +132,7 @@
   <button class="btn" onclick="pedirSenha()">Entrar no painel</button>
 </div>
 
-<footer>Painel de administração — Achadinhos Femininos Promo · A loja pública fica em loja.html</footer>
+<footer><span class="marca-rodape">Achadinhos Femininos 😍</span> · Painel de administração — a loja pública fica em loja.html 💸</footer>
 
 <script>
 // ---------- Senha do painel (troque aqui por uma senha só sua) ----------

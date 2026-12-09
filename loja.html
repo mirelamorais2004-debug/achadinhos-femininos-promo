@@ -3,53 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Achadinhos Femininos Promo — Loja</title>
+<title>Achadinhos Femininos Promo 💸 — Loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --rosa:#be185d; --rosa-claro:#fce7f3; --laranja:#ee4d2d; --texto:#1f2937; --cinza:#6b7280; }
+  :root {
+    --rosa:#e91e63; --rosa-escuro:#be185d; --rosa-choque:#ff2e88; --fuchsia:#d946ef;
+    --rosa-claro:#fce7f3; --fundo:#fff5f8; --laranja:#ee4d2d; --texto:#3b1f2b; --cinza:#9d7a88;
+    --dourado:#f59e0b;
+  }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff1f2; color:var(--texto); }
-  header { background:linear-gradient(135deg,#be185d,#ec4899); color:#fff; text-align:center; padding:28px 16px 20px; }
-  header h1 { font-size:26px; }
-  header p { opacity:.95; margin-top:6px; font-size:15px; }
-  header .redes { margin-top:10px; font-size:14px; opacity:.9; }
+  html, body { overflow-x:hidden; }
+  body { font-family:'Quicksand',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--fundo); color:var(--texto); }
+  header { background:linear-gradient(135deg,#ff2e88 0%,#ec4899 45%,#d946ef 100%); color:#fff; text-align:center; padding:34px 16px 26px; position:relative; overflow:hidden; }
+  header::before, header::after { content:'💗'; position:absolute; font-size:64px; opacity:.18; }
+  header::before { top:8px; left:12px; transform:rotate(-18deg); }
+  header::after { bottom:6px; right:14px; transform:rotate(14deg); font-size:52px; }
+  header .marca { font-family:'Pacifico',cursive; font-size:38px; line-height:1.15; text-shadow:0 2px 12px rgba(0,0,0,.18); }
+  header .tagline { margin-top:8px; font-size:16px; font-weight:600; opacity:.97; }
+  header .tagline .dinheiro { font-size:18px; }
+  .faixa-promo { background:linear-gradient(90deg,#fff1f2,#fce7f3,#fff1f2); text-align:center; padding:10px 12px; font-size:14px; font-weight:700; color:var(--rosa-escuro); border-bottom:1px solid #fbcfe8; }
+  .faixa-promo span { display:inline-block; margin:0 4px; }
+  .redes { margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .redes a { display:inline-block; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.55); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:7px 14px; border-radius:999px; }
+  .redes a:hover { background:rgba(255,255,255,.35); }
   main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
-  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; flex-direction:column; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
+  .card { background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 4px 18px rgba(233,30,99,.14); display:flex; flex-direction:column; border:1px solid #fce7f3; transition:transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(233,30,99,.22); }
   .card img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
   .carrossel { position:relative; }
   .carrossel img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
-  .seta { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.92); border:none; width:34px; height:34px; border-radius:50%; font-size:20px; line-height:1; cursor:pointer; color:var(--rosa); box-shadow:0 1px 6px rgba(0,0,0,.25); }
+  .seta { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.95); border:none; width:36px; height:36px; border-radius:50%; font-size:20px; line-height:1; cursor:pointer; color:var(--rosa); box-shadow:0 1px 6px rgba(0,0,0,.25); }
   .seta.esq { left:8px; }
   .seta.dir { right:8px; }
   .pontos { position:absolute; bottom:10px; left:0; right:0; display:flex; justify-content:center; gap:6px; }
   .ponto { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.75); border:none; padding:0; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.3); }
-  .ponto.ativo { background:var(--rosa); }
+  .ponto.ativo { background:var(--rosa-choque); }
   .contador { position:absolute; top:10px; right:10px; background:rgba(0,0,0,.55); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; }
-  .card .sem-foto { height:300px; background:var(--rosa-claro); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-weight:700; color:var(--rosa); font-size:18px; }
-  .card .corpo { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
-  .card .loja { font-size:12px; color:var(--cinza); text-transform:uppercase; letter-spacing:.5px; }
-  .card h2 { font-size:18px; }
+  .selo-promo { position:absolute; top:10px; left:10px; background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:4px 10px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  .card .sem-foto { height:300px; background:linear-gradient(135deg,#fce7f3,#fff1f2); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-weight:700; color:var(--rosa); font-size:18px; }
+  .card .corpo { padding:16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .card .loja { font-size:12px; color:var(--cinza); text-transform:uppercase; letter-spacing:.6px; font-weight:700; }
+  .card h2 { font-size:19px; }
   .precos { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
-  .preco { font-size:22px; font-weight:800; color:var(--rosa); }
+  .preco { font-size:23px; font-weight:700; color:var(--rosa); }
   .preco-antigo { font-size:14px; color:var(--cinza); text-decoration:line-through; }
-  .desconto { background:#dcfce7; color:#166534; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; }
-  .btn-comprar { margin-top:auto; display:block; text-align:center; background:var(--laranja); color:#fff; font-weight:800; font-size:16px; text-decoration:none; border-radius:12px; padding:12px; }
-  .btn-comprar:hover { filter:brightness(1.05); }
+  .desconto { background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:3px 9px; }
+  .btn-comprar { margin-top:auto; display:block; text-align:center; background:linear-gradient(135deg,#ff2e88,#ee4d2d); color:#fff; font-weight:700; font-size:17px; text-decoration:none; border-radius:14px; padding:13px; box-shadow:0 4px 14px rgba(238,77,45,.35); }
+  .btn-comprar:hover { filter:brightness(1.06); }
   .vazio { text-align:center; color:var(--cinza); padding:40px 10px; }
-  footer { text-align:center; color:var(--cinza); font-size:13px; padding:20px; }
+  footer { text-align:center; color:var(--cinza); font-size:13px; padding:24px 16px 28px; line-height:1.8; }
+  footer .marca-rodape { font-family:'Pacifico',cursive; font-size:18px; color:var(--rosa); }
+  footer a { color:var(--rosa); font-weight:700; text-decoration:none; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Achadinhos Femininos Promo</h1>
-  <p>Achadinhos de moda feminina em promo — clica no produto e compra direto na loja parceira.</p>
-  <div class="redes">Instagram @looksdamirela &nbsp;·&nbsp; TikTok @achadinhosfemininospromo</div>
+  <div class="marca">Achadinhos Femininos 😍</div>
+  <p class="tagline">Achadinhos de moda feminina em promo <span class="dinheiro">💸</span></p>
+  <div class="redes">
+    <a href="https://www.instagram.com/looksdamirela" target="_blank" rel="noopener">📸 Instagram @looksdamirela</a>
+    <a href="https://www.tiktok.com/@achadinhosfemininospromo" target="_blank" rel="noopener">🎵 TikTok @achadinhosfemininospromo</a>
+  </div>
 </header>
+<div class="faixa-promo"><span>✨ Achadinhos novos toda semana</span><span>•</span><span>💸 Preço de amiga, corre que esgota</span></div>
 <main>
   <div class="grade" id="grade"></div>
-  <p id="aviso" class="vazio" style="display:none">Nenhum produto ativo no momento. Volte em breve!</p>
+  <p id="aviso" class="vazio" style="display:none">Nenhum produto ativo no momento. Volte em breve! 💗</p>
 </main>
-<footer>Achadinhos Femininos Promo · Os botões levam para as lojas parceiras (Shopee / TikTok Shop). Preços podem mudar na loja de origem.</footer>
+<footer>
+  <div class="marca-rodape">Achadinhos Femininos 😍</div>
+  Os botões levam para as lojas parceiras (Shopee / TikTok Shop). Preços podem mudar na loja de origem.<br>
+  <a href="https://www.instagram.com/looksdamirela" target="_blank" rel="noopener">Instagram @looksdamirela</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@achadinhosfemininospromo" target="_blank" rel="noopener">TikTok @achadinhosfemininospromo</a>
+</footer>
 
 <script>
 // ==========================================================================
@@ -172,9 +200,9 @@ function renderizar(produtos) {
         <div class="precos">
           <span class="preco">${p.aPartir ? 'a partir de ' : ''}${brl(p.preco)}</span>
           ${p.precoAntigo ? `<span class="preco-antigo">${brl(p.precoAntigo)}</span>` : ''}
-          ${desconto(p) ? `<span class="desconto">${desconto(p)}</span>` : ''}
+          ${desconto(p) ? `<span class="desconto">💸 ${desconto(p)}</span>` : ''}
         </div>
-        <a class="btn-comprar" href="${p.link}" target="_blank" rel="noopener">Quero esse</a>
+        <a class="btn-comprar" href="${p.link}" target="_blank" rel="noopener">Quero esse 💗</a>
       </div>
     </article>`).join('');
   ligarCarrosseis();
