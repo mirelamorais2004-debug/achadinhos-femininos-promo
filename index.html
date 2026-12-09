@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Achadinhos Femininos Promo — Loja</title>
+<title>Painel — Achadinhos Femininos Promo</title>
 <style>
   :root { --rosa:#be185d; --rosa-claro:#fce7f3; --laranja:#ee4d2d; --texto:#1f2937; --cinza:#6b7280; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -11,37 +11,16 @@
   header { background:linear-gradient(135deg,#be185d,#ec4899); color:#fff; text-align:center; padding:28px 16px 20px; }
   header h1 { font-size:26px; }
   header p { opacity:.95; margin-top:6px; font-size:15px; }
-  header .redes { margin-top:10px; font-size:14px; opacity:.9; }
-  .topo { max-width:960px; margin:0 auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
-  .topo span { font-size:13px; color:var(--cinza); }
-  .btn-painel { background:#fff; color:var(--rosa); border:1px solid var(--rosa); border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer; }
-  main { max-width:960px; margin:0 auto; padding:8px 16px 40px; }
-  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
-  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; flex-direction:column; }
-  .card img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
-  .card .sem-foto { height:300px; background:var(--rosa-claro); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-weight:700; color:var(--rosa); font-size:18px; }
-  .card .corpo { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
-  .card .loja { font-size:12px; color:var(--cinza); text-transform:uppercase; letter-spacing:.5px; }
-  .card h2 { font-size:18px; }
-  .precos { display:flex; align-items:baseline; gap:8px; }
-  .preco { font-size:22px; font-weight:800; color:var(--rosa); }
-  .preco-antigo { font-size:14px; color:var(--cinza); text-decoration:line-through; }
-  .desconto { background:#dcfce7; color:#166534; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; }
-  .btn-comprar { margin-top:auto; display:block; text-align:center; background:var(--laranja); color:#fff; font-weight:800; font-size:16px; text-decoration:none; border-radius:12px; padding:12px; }
-  .btn-comprar:hover { filter:brightness(1.05); }
-  .vazio { text-align:center; color:var(--cinza); padding:40px 10px; }
-  footer { text-align:center; color:var(--cinza); font-size:13px; padding:20px; }
-  /* Painel */
-  .painel { display:none; max-width:960px; margin:0 auto; padding:16px; }
-  .painel.aberto { display:block; }
-  .painel h2 { margin:12px 0; }
+  main { max-width:960px; margin:0 auto; padding:16px 16px 40px; }
   .caixa { background:#fff; border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .caixa h2, .caixa h3 { margin-bottom:8px; }
   label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; }
   input, select { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; }
   .linha { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .btn { background:var(--rosa); color:#fff; border:none; border-radius:10px; padding:11px 16px; font-weight:700; font-size:15px; cursor:pointer; margin-top:12px; }
   .btn.secundario { background:#fff; color:var(--rosa); border:1px solid var(--rosa); }
   .btn.pequeno { padding:6px 10px; font-size:13px; margin:4px 4px 0 0; }
+  .btn.laranja { background:var(--laranja); }
   .aviso { background:#fef3c7; border:1px solid #f59e0b; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
   .ok { background:#dcfce7; border:1px solid #22c55e; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
   .erro { background:#fee2e2; border:1px solid #ef4444; border-radius:10px; padding:10px; font-size:14px; margin-top:10px; }
@@ -49,26 +28,28 @@
   td, th { border-bottom:1px solid #e5e7eb; padding:8px 4px; text-align:left; vertical-align:top; }
   .rascunho { color:#b45309; font-weight:700; }
   .escondido { display:none; }
+  .bloqueado { text-align:center; padding:60px 20px; color:var(--cinza); }
+  code { background:#f3f4f6; padding:2px 6px; border-radius:6px; font-size:13px; }
+  pre { background:#1f2937; color:#f9fafb; padding:12px; border-radius:10px; font-size:13px; overflow-x:auto; margin-top:10px; white-space:pre-wrap; word-break:break-all; }
+  footer { text-align:center; color:var(--cinza); font-size:13px; padding:20px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Achadinhos Femininos Promo</h1>
-  <p>Achadinhos de moda feminina em promo — clica no produto e compra direto na loja parceira.</p>
-  <div class="redes">Instagram @looksdamirela &nbsp;·&nbsp; TikTok @achadinhosfemininospromo</div>
+  <h1>Painel — Achadinhos Femininos Promo</h1>
+  <p>É aqui que você cadastra os produtos. Só você entra aqui, com senha.</p>
 </header>
-<div class="topo">
-  <span id="status">Carregando produtos…</span>
-  <button class="btn-painel" onclick="abrirPainel()">Painel</button>
-</div>
-<main id="vitrine"><div class="grade" id="grade"></div></main>
 
-<section class="painel" id="painel">
-  <h2>Painel da loja <span style="font-size:14px;color:#6b7280">(só você vê isso)</span></h2>
+<main id="conteudo" class="escondido">
+  <div class="caixa">
+    <h2>Loja pública</h2>
+    <p style="font-size:14px;line-height:1.6">A loja que as clientes veem fica em outra página: <a href="loja.html" target="_blank" rel="noopener">loja.html</a>. É o link dela que vai para a bio do Instagram e do TikTok — <b>não</b> é este painel.</p>
+    <a href="loja.html" target="_blank" rel="noopener"><button class="btn laranja" type="button">Ver loja pública</button></a>
+  </div>
 
   <div class="caixa">
     <h3>1. Conexão com a planilha (Apps Script)</h3>
-    <p style="font-size:14px;color:#6b7280">Cole aqui a URL do Aplicativo da Web (termina em /exec) e o token que você colocou no Code.gs. Sem isso, a loja usa só os produtos salvos neste navegador.</p>
+    <p style="font-size:14px;color:#6b7280">Cole aqui a URL do Aplicativo da Web (termina em /exec) e o token que você colocou no Code.gs. Sem isso, o painel usa só os produtos salvos neste navegador.</p>
     <label>URL do Apps Script</label>
     <input id="cfg-url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
     <label>Token (a frase secreta do Code.gs)</label>
@@ -109,23 +90,37 @@
     <h3>3. Produtos cadastrados</h3>
     <div id="lista-admin"></div>
     <button class="btn secundario" onclick="exportarCSV()">Baixar backup em CSV (abre no Google Planilhas)</button>
-    <button class="btn secundario" onclick="voltarLoja()">Voltar para a loja</button>
+  </div>
+
+  <div class="caixa">
+    <h3>4. Publicar na loja pública</h3>
+    <p style="font-size:14px;line-height:1.6">A loja pública (<code>loja.html</code>) lê os produtos direto da planilha, pela URL do Apps Script — sem senha, só os produtos ativos. Para ligar isso, cole a URL uma única vez no começo do arquivo <code>loja.html</code> (veja o botão abaixo). Depois disso, <b>todo produto que você salvar na planilha aparece na loja pública sozinho</b>, sem precisar subir arquivo nenhum.</p>
+    <button class="btn" onclick="mostrarConfigLoja()">Copiar configuração da loja pública</button>
+    <button class="btn secundario" onclick="baixarProductsJson()">Baixar products.json (cópia de segurança)</button>
+    <div id="msg-publicar"></div>
+    <p style="font-size:13px;color:#6b7280;margin-top:10px">O <code>products.json</code> é só um plano B: se um dia a planilha ficar fora do ar, a loja pública usa esse arquivo. Para usá-lo, suba-o no GitHub junto com a loja (ele já vai junto na primeira vez).</p>
   </div>
 
   <div class="caixa">
     <h3>Como usar</h3>
     <p style="font-size:14px;line-height:1.6">
       1) Cadastre o produto com nome, preço e link de afiliado.<br>
-      2) Escolha a foto no campo “Enviar foto”: ela vai para a pasta “Achadinhos Femininos - Fotos” no seu Google Drive, e o link dela fica salvo na coluna Foto da planilha — igual ao catálogo do seu amigo. A vitrine mostra a foto por esse link.<br>
-      3) Se a planilha estiver conectada, toque em “Salvar na planilha” — aí o produto fica guardado na planilha e aparece para todo mundo.<br>
-      4) O link desta loja é o link único da bio do Instagram e do TikTok — ele não precisa mudar nunca.<br>
+      2) Escolha a foto no campo “Enviar foto”: ela vai para a pasta “Achadinhos Femininos - Fotos” no seu Google Drive, e o link dela fica salvo na coluna Foto da planilha — igual ao catálogo do seu amigo. A loja pública mostra a foto por esse link.<br>
+      3) Toque em “Salvar na planilha” — aí o produto fica guardado na planilha e aparece na loja pública sozinho (se a loja pública já estiver ligada à planilha no passo 4).<br>
+      4) O link que vai para a bio do Instagram e do TikTok é o da <b>loja pública</b> (<code>.../loja.html</code>) — nunca este painel, que é só seu e tem senha.<br>
       5) Produto sem link de afiliado fica como rascunho e NÃO aparece na loja pública.<br>
-      6) Não apague as fotos da pasta do Drive: se apagar, a foto some da vitrine (a planilha guarda só o link, não o arquivo).
+      6) Não apague as fotos da pasta do Drive: se apagar, a foto some da loja (a planilha guarda só o link, não o arquivo).
     </p>
   </div>
-</section>
+</main>
 
-<footer>Achadinhos Femininos Promo · Os botões levam para as lojas parceiras (Shopee / TikTok Shop). Preços podem mudar na loja de origem.</footer>
+<div id="bloqueio" class="bloqueado">
+  <h2>Área restrita</h2>
+  <p>Este é o painel de administração. Clique abaixo e digite a senha.</p>
+  <button class="btn" onclick="pedirSenha()">Entrar no painel</button>
+</div>
+
+<footer>Painel de administração — Achadinhos Femininos Promo · A loja pública fica em loja.html</footer>
 
 <script>
 // ---------- Senha do painel (troque aqui por uma senha só sua) ----------
@@ -166,39 +161,6 @@ function brl(v) {
   if (isNaN(n)) return 'R$ ' + v;
   return n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 }
-function desconto(p) {
-  if (!p.precoAntigo || !p.preco) return '';
-  const d = Math.round((1 - p.preco / p.precoAntigo) * 100);
-  return d > 0 ? '-' + d + '%' : '';
-}
-
-function renderizar() {
-  const grade = document.getElementById('grade');
-  const ativos = produtos.filter(p => p.ativo && p.link);
-  if (!ativos.length) {
-    grade.innerHTML = '<p class="vazio">Nenhum produto ativo no momento. Volte em breve!</p>';
-  } else {
-    grade.innerHTML = ativos.map(p => `
-      <article class="card">
-        ${p.foto ? `<img src="${p.foto}" alt="${p.nome}" onerror="this.outerHTML='<div class=sem-foto>${p.nome}</div>'">` : `<div class="sem-foto">${p.nome}</div>`}
-        <div class="corpo">
-          <span class="loja">${p.loja || ''}</span>
-          <h2>${p.nome}</h2>
-          <div class="precos">
-            <span class="preco">${p.aPartir ? 'a partir de ' : ''}${brl(p.preco)}</span>
-            ${p.precoAntigo ? `<span class="preco-antigo">${brl(p.precoAntigo)}</span>` : ''}
-            ${desconto(p) ? `<span class="desconto">${desconto(p)}</span>` : ''}
-          </div>
-          <a class="btn-comprar" href="${p.link}" target="_blank" rel="noopener">Quero esse</a>
-        </div>
-      </article>`).join('');
-  }
-  const cfg = config();
-  document.getElementById('status').textContent =
-    cfg.url ? 'Conectada à planilha · ' + ativos.length + ' produto(s) na loja'
-            : 'Modo local (sem planilha) · ' + ativos.length + ' produto(s) na loja';
-  renderizarAdmin();
-}
 
 function renderizarAdmin() {
   const el = document.getElementById('lista-admin');
@@ -215,27 +177,26 @@ function renderizarAdmin() {
       </td></tr>`).join('') + '</table>';
 }
 
-// ---------- Painel ----------
-function abrirPainel() {
+// ---------- Senha ----------
+function pedirSenha() {
   const senha = prompt('Senha do painel:');
   if (senha === null) return;
   if (senha !== SENHA_PAINEL) { alert('Senha incorreta.'); return; }
-  document.getElementById('painel').classList.add('aberto');
-  document.getElementById('painel').scrollIntoView();
+  document.getElementById('bloqueio').classList.add('escondido');
+  document.getElementById('conteudo').classList.remove('escondido');
   const cfg = config();
   document.getElementById('cfg-url').value = cfg.url || '';
   document.getElementById('cfg-token').value = cfg.token || '';
+  renderizarAdmin();
+  if (cfg.url) carregarDaPlanilha();
 }
-function voltarLoja() {
-  document.getElementById('painel').classList.remove('aberto');
-  window.scrollTo(0, 0);
-}
+
 function salvarConfig() {
   const url = document.getElementById('cfg-url').value.trim();
   const token = document.getElementById('cfg-token').value.trim();
   localStorage.setItem(CHAVE_CONFIG, JSON.stringify({ url, token }));
   msg('msg-conexao', 'Conexão salva. Agora toque em “Carregar da planilha” para testar.', 'ok');
-  renderizar();
+  renderizarAdmin();
 }
 function msg(id, texto, tipo) {
   document.getElementById(id).innerHTML = `<div class="${tipo}">${texto}</div>`;
@@ -275,7 +236,7 @@ async function salvarProduto() {
   };
   const i = produtos.findIndex(p => p.id === id);
   if (i >= 0) produtos[i] = dados; else produtos.push(dados);
-  guardarLocal(); renderizar(); limparForm();
+  guardarLocal(); renderizarAdmin(); limparForm();
   msg('msg-produto', 'Produto salvo!' + (foto && foto.indexOf('drive.google.com') === 0 ? ' Foto guardada no Drive e o link salvo na planilha (coluna Foto).' : '') + (link ? ' Já está na loja.' : ' Como está sem link, ficou como rascunho — cole o link de afiliado depois.'), 'ok');
 }
 
@@ -340,12 +301,12 @@ function editarProduto(id) {
 function alternarAtivo(id) {
   const p = produtos.find(x => x.id === id); if (!p) return;
   if (!p.ativo && !p.link) { alert('Esse produto ainda não tem link de afiliado. Edite e cole o link primeiro.'); return; }
-  p.ativo = !p.ativo; guardarLocal(); renderizar();
+  p.ativo = !p.ativo; guardarLocal(); renderizarAdmin();
 }
 function excluirProduto(id) {
   if (!confirm('Excluir este produto da loja?')) return;
   produtos = produtos.filter(p => p.id !== id);
-  guardarLocal(); renderizar();
+  guardarLocal(); renderizarAdmin();
 }
 
 // ---------- Planilha (Apps Script) ----------
@@ -365,7 +326,7 @@ async function carregarDaPlanilha() {
       foto: p.Foto || '', link: p.LinkAfiliado || '',
       ativo: String(p.Ativo).toUpperCase() === 'SIM', aPartir: String(p.APartir).toUpperCase() === 'SIM',
     }));
-    guardarLocal(); renderizar();
+    guardarLocal(); renderizarAdmin();
     msg('msg-conexao', 'Produtos carregados da planilha: ' + produtos.length + '.', 'ok');
   } catch (e) {
     msg('msg-conexao', 'Não consegui ler a planilha: ' + e.message + ' — confira a URL e o token.', 'erro');
@@ -386,10 +347,36 @@ async function salvarNaPlanilha() {
     });
     const dados = await r.json();
     if (!dados.ok) throw new Error(dados.erro || 'A planilha respondeu com erro.');
-    msg('msg-conexao', 'Salvo na planilha! ' + (dados.salvos || lista.length) + ' produto(s) guardados como backup.', 'ok');
+    msg('msg-conexao', 'Salvo na planilha! ' + (dados.salvos || lista.length) + ' produto(s) guardados como backup. A loja pública já mostra a mudança.', 'ok');
   } catch (e) {
     msg('msg-conexao', 'Não consegui salvar na planilha: ' + e.message, 'erro');
   }
+}
+
+// ---------- Publicar na loja pública ----------
+// Mostra a linha que liga a loja pública à planilha. É SÓ a URL —
+// o token NÃO vai para a loja pública, porque a leitura pública do
+// Apps Script (view=public) não exige token. O token fica só aqui,
+// no painel, e no Code.gs.
+function mostrarConfigLoja() {
+  const cfg = config();
+  if (!cfg.url) { msg('msg-publicar', 'Cole primeiro a URL do Apps Script no passo 1 e salve a conexão.', 'erro'); return; }
+  const linha = "const APPS_SCRIPT_URL = '" + cfg.url + "';";
+  document.getElementById('msg-publicar').innerHTML =
+    '<div class="ok">Copie esta linha e cole no começo do arquivo <b>loja.html</b>, no lugar da linha que hoje está vazia (está escrito onde colar, no próprio arquivo). Depois suba o <b>loja.html</b> novo no GitHub — só uma vez. A partir daí, tudo que você salvar na planilha aparece na loja pública sozinho.</div><pre>' + linha + '</pre>';
+}
+
+// Baixa uma cópia dos produtos ativos em products.json (plano B).
+function baixarProductsJson() {
+  const ativos = produtos.filter(p => p.ativo && p.link).map(p => ({
+    Nome: p.nome, Preco: p.preco, PrecoAntigo: p.precoAntigo, Foto: p.foto,
+    LinkAfiliado: p.link, Ativo: 'SIM', APartir: p.aPartir ? 'SIM' : 'NÃO', Loja: p.loja,
+  }));
+  const blob = new Blob([JSON.stringify({ produtos: ativos }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'products.json'; a.click();
+  msg('msg-publicar', 'products.json baixado com ' + ativos.length + ' produto(s) ativo(s). Se quiser usá-lo, suba-o no GitHub junto com a loja.', 'ok');
 }
 
 // ---------- Backup em CSV ----------
@@ -401,11 +388,6 @@ function exportarCSV() {
   a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'produtos-achadinhos.csv'; a.click();
 }
-
-// ---------- Início ----------
-renderizar();
-// Se a planilha já estiver configurada, tenta carregar dela em silêncio.
-if (config().url) carregarDaPlanilha();
 </script>
 </body>
 </html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achadinhos Femininos Promo — Loja</title>
+<style>
+  :root { --rosa:#be185d; --rosa-claro:#fce7f3; --laranja:#ee4d2d; --texto:#1f2937; --cinza:#6b7280; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff1f2; color:var(--texto); }
+  header { background:linear-gradient(135deg,#be185d,#ec4899); color:#fff; text-align:center; padding:28px 16px 20px; }
+  header h1 { font-size:26px; }
+  header p { opacity:.95; margin-top:6px; font-size:15px; }
+  header .redes { margin-top:10px; font-size:14px; opacity:.9; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; flex-direction:column; }
+  .card img { width:100%; height:300px; object-fit:cover; background:var(--rosa-claro); display:block; }
+  .card .sem-foto { height:300px; background:var(--rosa-claro); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-weight:700; color:var(--rosa); font-size:18px; }
+  .card .corpo { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .card .loja { font-size:12px; color:var(--cinza); text-transform:uppercase; letter-spacing:.5px; }
+  .card h2 { font-size:18px; }
+  .precos { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .preco { font-size:22px; font-weight:800; color:var(--rosa); }
+  .preco-antigo { font-size:14px; color:var(--cinza); text-decoration:line-through; }
+  .desconto { background:#dcfce7; color:#166534; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; }
+  .btn-comprar { margin-top:auto; display:block; text-align:center; background:var(--laranja); color:#fff; font-weight:800; font-size:16px; text-decoration:none; border-radius:12px; padding:12px; }
+  .btn-comprar:hover { filter:brightness(1.05); }
+  .vazio { text-align:center; color:var(--cinza); padding:40px 10px; }
+  footer { text-align:center; color:var(--cinza); font-size:13px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Achadinhos Femininos Promo</h1>
+  <p>Achadinhos de moda feminina em promo — clica no produto e compra direto na loja parceira.</p>
+  <div class="redes">Instagram @looksdamirela &nbsp;·&nbsp; TikTok @achadinhosfemininospromo</div>
+</header>
+<main>
+  <div class="grade" id="grade"></div>
+  <p id="aviso" class="vazio" style="display:none">Nenhum produto ativo no momento. Volte em breve!</p>
+</main>
+<footer>Achadinhos Femininos Promo · Os botões levam para as lojas parceiras (Shopee / TikTok Shop). Preços podem mudar na loja de origem.</footer>
+
+<script>
+// ==========================================================================
+// CONFIGURAÇÃO DA LOJA PÚBLICA — LEIA ISTO UMA VEZ
+// --------------------------------------------------------------------------
+// Cole aqui a URL do Aplicativo da Web do Apps Script (a que termina em
+// /exec). Ela está no painel: abra o painel (index.html), seção 4,
+// "Copiar configuração da loja pública" — o botão mostra a linha pronta.
+// Exemplo:
+//   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfy.../exec';
+// Sem a URL, a loja mostra os produtos do arquivo products.json (se ele
+// existir no GitHub) e, se nem ele existir, os 3 produtos iniciais abaixo.
+// O TOKEN NÃO VAI AQUI: a leitura pública da planilha (view=public) não
+// exige token — o token fica só no painel e no Code.gs, onde ele protege
+// tudo que escreve na planilha.
+// ==========================================================================
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIC2TGxchSL7Szlf7T2P7f4JVqv4n32ydZjG-BDcWwk62gv_t3D6E2KD0lfTflVisS8w/exec';
+
+// ---------- Produtos iniciais (os 3 já verificados do projeto) ----------
+// Só aparecem se a planilha e o products.json não responderem.
+// O shorts nasce como rascunho (sem link de afiliado) e NÃO aparece
+// na vitrine até ganhar o link — é assim mesmo.
+const PRODUTOS_INICIAIS = [
+  { nome:'Pantalona marrom', loja:'Shopee · jhuliana fashion oficial',
+    preco:68, precoAntigo:100, foto:'pantalona.jpg',
+    link:'https://s.shopee.com.br/LpMq0gDP2', ativo:true, aPartir:false },
+  { nome:'Top Halter', loja:'TikTok Shop',
+    preco:11.36, precoAntigo:69, foto:'halter.webp',
+    link:'https://vt.tiktok.com/ZS95QAL31s52g-ng6fc/', ativo:true, aPartir:true },
+  { nome:'Kit 3 Shorts', loja:'Shopee · Encanto de Vênus',
+    preco:29.89, precoAntigo:37.84, foto:'shorts.webp',
+    link:'', ativo:false, aPartir:false },
+];
+
+function brl(v) {
+  const n = Number(v);
+  if (isNaN(n)) return 'R$ ' + v;
+  return n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+}
+function desconto(p) {
+  if (!p.precoAntigo || !p.preco) return '';
+  const d = Math.round((1 - p.preco / p.precoAntigo) * 100);
+  return d > 0 ? '-' + d + '%' : '';
+}
+function normalizar(lista) {
+  return (lista || []).map(p => ({
+    nome: p.Nome || p.nome || '',
+    loja: p.Loja || p.loja || '',
+    preco: parseFloat(String(p.Preco !== undefined ? p.Preco : p.preco).replace(',', '.')) || 0,
+    precoAntigo: parseFloat(String(p.PrecoAntigo !== undefined ? p.PrecoAntigo : (p.precoAntigo || '')).replace(',', '.')) || '',
+    foto: p.Foto || p.foto || '',
+    link: p.LinkAfiliado || p.link || '',
+    ativo: p.Ativo !== undefined ? String(p.Ativo).toUpperCase() === 'SIM' : !!p.ativo,
+    aPartir: p.APartir !== undefined ? String(p.APartir).toUpperCase() === 'SIM' : !!p.aPartir,
+  }));
+}
+
+function renderizar(produtos) {
+  const grade = document.getElementById('grade');
+  const ativos = produtos.filter(p => p.ativo && p.link);
+  document.getElementById('aviso').style.display = ativos.length ? 'none' : 'block';
+  grade.innerHTML = ativos.map(p => `
+    <article class="card">
+      ${p.foto ? `<img src="${p.foto}" alt="${p.nome}" loading="lazy" onerror="this.outerHTML='<div class=sem-foto>${p.nome}</div>'">` : `<div class="sem-foto">${p.nome}</div>`}
+      <div class="corpo">
+        <span class="loja">${p.loja || ''}</span>
+        <h2>${p.nome}</h2>
+        <div class="precos">
+          <span class="preco">${p.aPartir ? 'a partir de ' : ''}${brl(p.preco)}</span>
+          ${p.precoAntigo ? `<span class="preco-antigo">${brl(p.precoAntigo)}</span>` : ''}
+          ${desconto(p) ? `<span class="desconto">${desconto(p)}</span>` : ''}
+        </div>
+        <a class="btn-comprar" href="${p.link}" target="_blank" rel="noopener">Quero esse</a>
+      </div>
+    </article>`).join('');
+}
+
+// Ordem de leitura: 1) planilha (ao vivo), 2) products.json (plano B),
+// 3) produtos iniciais embutidos nesta página.
+async function carregar() {
+  if (APPS_SCRIPT_URL) {
+    try {
+      const r = await fetch(APPS_SCRIPT_URL + '?view=public');
+      const dados = await r.json();
+      if (dados.ok && Array.isArray(dados.produtos) && dados.produtos.length) {
+        renderizar(normalizar(dados.produtos));
+        return;
+      }
+    } catch (e) { /* cai para o plano B */ }
+  }
+  try {
+    const r = await fetch('products.json');
+    const dados = await r.json();
+    if (dados && Array.isArray(dados.produtos) && dados.produtos.length) {
+      renderizar(normalizar(dados.produtos));
+      return;
+    }
+  } catch (e) { /* cai para os produtos iniciais */ }
+  renderizar(PRODUTOS_INICIAIS);
+}
+carregar();
+</script>
+</body>
+</html>
